@@ -1,1 +1,43 @@
 
+name: Static Website CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Check HTML file
+      - name: Check HTML
+        run: |
+          test -f index.html
+          echo "HTML file found!"
+
+      # Step 3: Check CSS file
+      - name: Check CSS
+        run: |
+          test -f style.css
+          echo "CSS file found!"
+
+      # Step 4: Check JavaScript file
+      - name: Check JavaScript
+        run: |
+          test -f script.js
+          echo "JavaScript file found!"
+
+      # Step 5: Pipeline success
+      - name: Build Success
+        run: echo "Static Website Pipeline Completed!"
+
